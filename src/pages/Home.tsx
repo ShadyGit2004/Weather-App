@@ -263,13 +263,10 @@ const Home = () => {
             setErrorType("api-error");
           }
         }
-        setError(error.message);
-        toast.error(error.message);
-      } else {
-        setlocationError("Something went wrong");
-        setError("Something went wrong");
-        toast.error("Something went wrong");
-      }
+        setlocationError(error?.message)
+        setError(error?.message);
+        toast.error(error?.message);
+      } 
     } finally {
       setLoading(false);
     }

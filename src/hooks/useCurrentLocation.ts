@@ -22,7 +22,9 @@ const useCurrentLocation = () => {
   function errCb(err: geoErr, reject: Function) {    
     switch (err.code) {
       case 1:
-        reject({ success: false, message: "Location permission was denied. Allow location access in your browser settings or search for a city manually." });
+        reject(({
+          success: false,
+          message: "Location permission was denied. Allow location access in your browser settings or search for a city manually."}));
         break;
 
       case 2:
