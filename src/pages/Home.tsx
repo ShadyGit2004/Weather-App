@@ -248,28 +248,27 @@ const Home = () => {
       toast.success("Data fetched successfully");
     } catch (error) {
       setLocationData(false);
-      setCity("");
+      setCity("");      
 
-      // if (error instanceof GeolocationPositionError) { console.log(error);
-      //   setlocationError(error.message);
-      //   setError(error.message);
-      //   toast.error(error.message);
-      //   return;
-      // }
-
-      if (error instanceof Error) {
-        if (error.cause === 400) {
-          setErrorType("city-not-found");
-        } else {
-          setErrorType("api-error");
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "message" in error &&
+        typeof error.message === "string"
+      ) {
+        if ("code" in error && typeof error.code === "number") {
+          if (error.code === 400) {
+            setErrorType("city-not-found");
+          } else {
+            setErrorType("api-error");
+          }
         }
-
         setError(error.message);
         toast.error(error.message);
-      }else {
-        setlocationError(error.message);
-        setError(error.message);
-        toast.error(error.message);
+      } else {
+        setlocationError("Something went wrong");
+        setError("Something went wrong");
+        toast.error("Something went wrong");
       }
     } finally {
       setLoading(false);
