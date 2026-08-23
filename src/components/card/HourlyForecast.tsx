@@ -215,7 +215,7 @@ const HourlyForecast = ({
           }}
           className="w-full"
         >
-          <CarouselContent className="-ml-2 pt-1">
+          <CarouselContent className="-ml-2 pt-2.5">
             {next24Hours.map((hour) => (
               <CarouselItem
                 key={hour.time_epoch}
@@ -278,7 +278,7 @@ const HourlyCard = ({ hour, onClick, className }: HourlyCardProps) => {
 
       <div className="text-center">
         {isNow && (
-          <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-primary">
+          <span className="absolute py-0.5 px-1.5 z-50 rounded-2xl bg-accent -top-1.75 -right-1.5 block text-[10px] font-bold uppercase tracking-wider text-primary">
             Now
           </span>
         )}
@@ -315,7 +315,7 @@ const HourlyCard = ({ hour, onClick, className }: HourlyCardProps) => {
 
       {/* Bottom Info */}
 
-      <div className="flex w-full items-center justify-between border-t pt-2 text-[10px] text-muted-foreground">
+      <div className="flex w-full items-center justify-between border-t mt-1 pt-2 text-[10px] text-muted-foreground">
         <div className="flex items-center gap-1">
           <Wind className="h-3 w-3" />
 

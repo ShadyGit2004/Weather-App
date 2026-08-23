@@ -273,7 +273,7 @@ const Home = () => {
   }; 
 
   return (
-    <div className="w-full">
+    <div className="w-full px-2 sm:px-0">
 
       {/* Header */}
       <div className="p-5 flex items-center gap-5 justify-end">
