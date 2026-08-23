@@ -1,186 +1,3 @@
-// import { Button } from "@/components/ui/button"
-// import { autoSearch } from "@/services/weatherService.ts"
-// import { useEffect, useRef, useState } from "react"
-
-// import {
-//   Command,
-//   CommandEmpty,
-//   CommandGroup,
-//   CommandInput,
-//   CommandItem,
-//   CommandList,
-// } from "@/components/ui/command";
-
-// import { Spinner } from "../ui/spinner"
-// import { toast } from "sonner"
-// import { Search, Trash2, X, History } from "lucide-react"
-// import type { suggestionsType } from "@/types/types";
-
-// import useRecentSearch from "@/hooks/useRecentSearch";
-// import useDebounce from "@/hooks/useDebounce";
-
-// export function SearchBar({handleSubmit}) {
-
-//   const [input, setInput] = useState<string>("");
-//   const [loading, setLoading] = useState<boolean>(false);
-//   const [suggestions, setSuggestions] = useState<suggestionsType[]>([]);  
-
-//   const commandRef = useRef<HTMLDivElement>(null);
-//   const [showDropdown, setShowDropdown] = useState(false);   
-
-//   const {recentSearches, removeRecentSearch, clearRecentSearches} = useRecentSearch();
-
-//   const debouncedValue = useDebounce(input, 700);
-  
-//   useEffect(() => {
-//     if (debouncedValue.trim() === "") {
-//       setSuggestions([]);
-//       return;
-//     }
-
-//     async function searchCity() {
-//       setLoading(true);
-//       try {
-//         const res = await autoSearch(debouncedValue);
-//         setSuggestions(res);
-//         // setSuggestions([
-//         //   { name: "Pilani", region: "Rajasthan", country: "inida" },
-//         //   { name: "zimbabew", region: "norway", country: "indonasia" },
-//         //   { name: "Pataya", region: "peru", country: "coloumbia" },
-//         // ]);
-//       } catch (e) {
-//         toast.error(`${e.message}`);
-//       } finally {
-//         setLoading(false);
-//       }
-//     }
-//     searchCity();    
-//   }, [debouncedValue]);
-  
-//   useEffect(() => {
-//     function handleClickOutside(event: MouseEvent) {
-//       if (
-//         commandRef.current &&
-//         !commandRef.current.contains(event.target as Node)
-//       ) {
-//         setShowDropdown(false);
-//       }
-//     }
-
-//     document.addEventListener("mousedown", handleClickOutside);
-
-//     return () => {
-//       document.removeEventListener("mousedown", handleClickOutside);
-//     };
-//   }, []); 
-
-//   return (
-//     <div className="flex gap-2" ref={commandRef}>
-//       <Command shouldFilter={false}>
-//         <CommandInput
-//           onFocus={() => recentSearches.length > 0 && setShowDropdown(true)}
-//           id="input-button-group"
-//           placeholder="Type to search..."
-//           value={input}
-//           onValueChange={(v) => setInput(v)}
-//           required
-//         />
-//         <CommandList>
-//           {showDropdown && input.trim() == "" &&
-//           <>
-//             {recentSearches.length === 0 ? (
-//               <div className="flex flex-col items-center justify-center px-4 py-8 text-center">
-//                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-muted">
-//                   <History className="h-5 w-5 text-muted-foreground" />
-//                 </div>
-
-//                 <p className="mt-3 text-sm font-medium">No recent searches</p>
-
-//                 <p className="mt-1 text-xs text-muted-foreground">
-//                   Cities you search for will appear here.
-//                 </p>
-//               </div>
-//             ) : (
-//               <CommandGroup heading="Recent Searchs" className="relative">
-//                 {recentSearches?.map((s: string, idx: number) => (
-//                   <div className="relative" key={idx}>
-//                     <CommandItem
-//                       key={s}
-//                       className="w-[95%]"
-//                       value={s.toLowerCase()}
-//                       onSelect={() => {
-//                         handleSubmit(s);
-//                         setShowDropdown(false);
-//                         setInput("");
-//                       }}
-//                     >
-//                       {s}
-//                     </CommandItem>
-//                     <X
-//                       key={idx}
-//                       className="absolute top-2 right-1 cursor-pointer"
-//                       size={15}
-//                       color="grey"
-//                       onClick={() => removeRecentSearch(s)}
-//                     />
-//                   </div>
-//                 ))}
-//                 <Trash2
-//                   className="absolute top-2.5 right-2 cursor-pointer"
-//                   size={15}
-//                   color="grey"
-//                   onClick={clearRecentSearches}
-//                 />
-//               </CommandGroup>
-//             )}
-//           </>
-//           }
-
-//           {loading && input.trim() !== "" ? (
-//             <CommandEmpty>
-//               <Spinner className="inline-flex items-center justify-center" />
-//             </CommandEmpty>
-//           ) : input.trim() != "" && suggestions.length > 0 ? (
-//             <CommandGroup heading="Suggestions">
-//               {suggestions?.map((s, idx) => (
-//                 <CommandItem
-//                   key={idx}
-//                   value={s.name}
-//                   onSelect={() => {
-//                     handleSubmit(s.name);
-//                     setShowDropdown(false);
-//                     setInput("");
-//                   }}
-//                 >
-//                   {s?.name}, {s?.region} ({s?.country})
-//                 </CommandItem>
-//               ))}
-//             </CommandGroup>
-//           ) : (
-//             input.trim() != "" && <CommandEmpty>No results found.</CommandEmpty>
-//           )}
-//         </CommandList>
-//       </Command>
-
-//       <Button
-//         disabled={input.trim() == ""}
-//         onClick={() => {
-//           handleSubmit(input);
-//           setInput("");
-//           setShowDropdown(false);
-//         }}
-//         className="cursor-pointer"
-//         variant="outline"
-//       >
-//         <Search /> Search
-//       </Button>
-//     </div>
-//   );
-// }
-
-
-// gpt made 
-
 import { Button } from "@/components/ui/button";
 import { autoSearch } from "@/services/weatherService.ts";
 import { useEffect, useRef, useState } from "react";
@@ -201,13 +18,15 @@ import { Search, X, History, MapPin } from "lucide-react";
 import type { suggestionsType } from "@/types/types";
 
 type SearchBarProps = {
+  city: string;
+  focusSearch?: boolean;
   handleSubmit: (city: string) => void;
 };
 
 import useRecentSearch from "@/hooks/useRecentSearch";
 import useDebounce from "@/hooks/useDebounce";
 
-export function SearchBar({ handleSubmit }: SearchBarProps) {
+export function SearchBar({ handleSubmit , city, focusSearch}: SearchBarProps) {
 
   const [input, setInput] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
@@ -263,9 +82,23 @@ export function SearchBar({ handleSubmit }: SearchBarProps) {
   const selectCity = (city: string) => {
     handleSubmit(city);
     setShowDropdown(false);
-    // setInput("");
+    // setInput("");    
   };
 
+  useEffect(()=>{    
+    if (input != city) {
+      setInput(city);
+    } 
+  }, [city])  
+
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (focusSearch) {
+      inputRef.current?.focus();
+    }
+  }, [focusSearch]);
+  
   return (
     <div
       ref={commandRef}
@@ -278,6 +111,7 @@ export function SearchBar({ handleSubmit }: SearchBarProps) {
           className="w-full overflow-visible rounded-2xl border bg-background shadow-sm"
         >
           <CommandInput
+            ref={inputRef}
             placeholder="Search a city..."
             value={input}
             onFocus={() => setShowDropdown(true)}
@@ -424,7 +258,7 @@ export function SearchBar({ handleSubmit }: SearchBarProps) {
 
       {/* Search button */}
       <Button
-        disabled={!input.trim()}
+        disabled={!input.trim() || input.trim() == city}
         onClick={() => selectCity(input.trim())}
         className="h-12 w-full rounded-2xl sm:w-auto"
       >
@@ -433,4 +267,4 @@ export function SearchBar({ handleSubmit }: SearchBarProps) {
       </Button>
     </div>
   );
-}
+};

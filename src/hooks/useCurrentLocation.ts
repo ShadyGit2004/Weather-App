@@ -42,7 +42,7 @@ const useCurrentLocation = () => {
       default:
         reject({
           success: false,
-          message: err.message || "Something went wrong"
+          message: err?.message || "Something went wrong"
         });
     }
   }
@@ -55,7 +55,7 @@ const useCurrentLocation = () => {
         (err) => errCb(err, reject),
         {
           enableHighAccuracy: true,
-          timeout: 10 * 1000,
+          timeout: 15 * 1000,
           maximumAge: 300000
         }
       );

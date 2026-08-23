@@ -9,7 +9,7 @@ const useRecentSearch = () => {
   function addRecentSearch(city: string) {
     setRecentSearches(prev =>{
         // Remove if already exists
-        const filtered = prev.filter(p => p !== city)
+        const filtered = prev.filter(p => p.toLowerCase() !== city.toLowerCase())
         // Add to front and keep only MAX items
         return [city, ...filtered].slice(0, MAX)
     });

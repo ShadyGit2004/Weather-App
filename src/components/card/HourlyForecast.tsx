@@ -175,9 +175,9 @@ const HourlyForecast = ({
     //   hour.time_epoch - now >= -1800 ? "next" : "prev"
     // );
     // return hour.time_epoch >= now
-    return hour.time_epoch - now > -1800; 
-  })
-    .slice(0, 24);  
+    // return hour.time_epoch - now > -1800; 
+    return hour.time_epoch >= now; 
+  }).slice(0, 24);  
 
   if (next24Hours.length === 0) {
     return null;
@@ -215,7 +215,7 @@ const HourlyForecast = ({
           }}
           className="w-full"
         >
-          <CarouselContent className="-ml-2">
+          <CarouselContent className="-ml-2 pt-1">
             {next24Hours.map((hour) => (
               <CarouselItem
                 key={hour.time_epoch}
@@ -254,13 +254,13 @@ const HourlyCard = ({ hour, onClick, className }: HourlyCardProps) => {
     minute: "2-digit",
   });
 
-  const currTime = Math.abs(hour.time_epoch - Math.floor(Date.now() / 1000))
   // console.log(
   //   new Date(hour.time_epoch * 1000).toLocaleTimeString(),
   //   currTime,
   //   currTime < 1800 ? "Now" : "-"
   // );
-  const isNow = currTime < 1800;
+  const isNow = Math.abs(hour.time_epoch - Math.floor(Date.now() / 1000)) < 3600;
+  // const isNow = currTime < 1800;
  
   return (
     <div

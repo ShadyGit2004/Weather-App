@@ -84,7 +84,7 @@ const DailyForecast = ({ forecastDays, onDayClick }: DailyForecastProps) => {
           }}
           className="w-full"
         >
-          <CarouselContent className="-ml-3">
+          <CarouselContent className="-ml-3 pt-1">
             {forecastDays.map((day, index) => (
               <CarouselItem
                 key={day.date_epoch}
@@ -229,7 +229,7 @@ const DailyCard = ({ day, isToday, onClick, className }: DailyCardProps) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex justify-end items-center gap-2">
           <Sun className="h-3.5 w-3.5 text-muted-foreground" />
 
           <div>
