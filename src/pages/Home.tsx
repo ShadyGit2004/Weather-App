@@ -250,12 +250,12 @@ const Home = () => {
       setLocationData(false);
       setCity("");
 
-      if (error instanceof GeolocationPositionError) {
-        setlocationError(error.message);
-        setError(error.message);
-        toast.error(error.message);
-        return;
-      }
+      // if (error instanceof GeolocationPositionError) { console.log(error);
+      //   setlocationError(error.message);
+      //   setError(error.message);
+      //   toast.error(error.message);
+      //   return;
+      // }
 
       if (error instanceof Error) {
         if (error.cause === 400) {
@@ -264,6 +264,10 @@ const Home = () => {
           setErrorType("api-error");
         }
 
+        setError(error.message);
+        toast.error(error.message);
+      }else {
+        setlocationError(error.message);
         setError(error.message);
         toast.error(error.message);
       }
