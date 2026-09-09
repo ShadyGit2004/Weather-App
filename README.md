@@ -36,17 +36,16 @@ Search for any city and get real-time weather information along with forecasts, 
 - LocalStorage
 
 ## 📂 Project Structure
-
 src/
-├── components/
-│   ├── weather/
-│   └── ui/
-├── contexts/
-├── hooks/
-├── pages/
-├── services/
-├── types/
-└── App.tsx
+  ├── components/
+  │   ├── weather/
+  │   └── ui/
+  ├── contexts/
+  ├── hooks/
+  ├── pages/
+  ├── services/
+  ├── types/
+  └── App.tsx
 
 ## 💡 Highlights
 
