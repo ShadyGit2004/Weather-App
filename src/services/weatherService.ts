@@ -33,7 +33,7 @@
   /search.json (for autosearch)
   /alert.json (for alerts data)
   /forecast.json (for forecast data)
-  https://api.weatherapi.com/v1/forecast.json?key=c78a28c0fdc34f37830154026261807&q=Pilani&days=7&alerts=yes
+  https://api.weatherapi.com/v1/forecast.json?key=****&q=Pilani&days=7&alerts=yes
 */ 
 
 

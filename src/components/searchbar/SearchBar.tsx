@@ -38,7 +38,7 @@ export function SearchBar({ handleSubmit , city, focusSearch}: SearchBarProps) {
   const { recentSearches, removeRecentSearch, clearRecentSearches } =
     useRecentSearch();
 
-  const debouncedValue = useDebounce(input, 700);
+  const debouncedValue = useDebounce(input, 500);
 
   useEffect(() => {
     if (debouncedValue.trim() === "") {
